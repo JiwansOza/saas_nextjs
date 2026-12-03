@@ -92,8 +92,9 @@ export default function RootLayout({ children }) {
         {/* PERFORMANCE TEST (Preta-auto-test, Dec 2026): this site now loads the TIMEZONE TEST
             loader (timezone-test-loader, a workers.dev-only test worker with its own KV) instead
             of production loader-v2. That bundle carries the passive performance marks
-            (preta:element-inserted / preta:element-visible + elementtiming). Same two-tag form,
-            same data-api (v4) and cookie context as before.
+            (preta:element-inserted / preta:element-visible + elementtiming). Same two-tag form and
+            cookie context as before; data-api is v2, because this test worker builds its config
+            from the v2 dashboard (production below was on v4).
             TO RESTORE PRODUCTION: delete the three timezone-test-loader tags below and uncomment
             the "Production loader-v2" block under them. */}
         <link rel="preconnect" href="https://timezone-test-loader.pushkarnagwekar.workers.dev" />
@@ -102,7 +103,7 @@ export default function RootLayout({ children }) {
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script
           src="https://timezone-test-loader.pushkarnagwekar.workers.dev/l/pretaloader.js?d=saas-nextjs-flax.vercel.app"
-          data-api="https://app.pretasystems.com/v4/api"
+          data-api="https://app.pretasystems.com/v2/api"
           data-ctx-cookie="preta_ctx"
           data-debug="true"
         ></script>
