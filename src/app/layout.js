@@ -89,7 +89,24 @@ export default function RootLayout({ children }) {
             socket goes unused and the handshake is paid anyway. That was live on this page and
             cost the whole benefit: tcp=150 ms, tls=81 ms with the preconnect present, 0 ms once
             the attribute was removed. */}
-        <link rel="preconnect" href="https://loader-v2.pretasystems.com" />
+        {/* PERFORMANCE TEST (Preta-auto-test, Dec 2026): this site now loads the TIMEZONE TEST
+            loader (timezone-test-loader, a workers.dev-only test worker with its own KV) instead
+            of production loader-v2. That bundle carries the passive performance marks
+            (preta:element-inserted / preta:element-visible + elementtiming). Same two-tag form,
+            same data-api (v4) and cookie context as before.
+            TO RESTORE PRODUCTION: delete the three timezone-test-loader tags below and uncomment
+            the "Production loader-v2" block under them. */}
+        <link rel="preconnect" href="https://timezone-test-loader.pushkarnagwekar.workers.dev" />
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="https://timezone-test-loader.pushkarnagwekar.workers.dev/config?d=saas-nextjs-flax.vercel.app"></script>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script
+          src="https://timezone-test-loader.pushkarnagwekar.workers.dev/l/pretaloader.js?d=saas-nextjs-flax.vercel.app"
+          data-api="https://app.pretasystems.com/v4/api"
+          data-ctx-cookie="preta_ctx"
+          data-debug="true"
+        ></script>
+
         {/* TWO TAGS, NOT /boot. This is the change that closed the first-load gap.
 
             /boot was one small script whose entire job was to NAME these two URLs and stamp a
@@ -114,15 +131,17 @@ export default function RootLayout({ children }) {
             document.currentScript. Putting them on the config tag would silently lose them —
             the loader would fall back to the default API host and every visitor would look
             anonymous. */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        {/* Production loader-v2 — to restore, uncomment these three tags and remove the
+            timezone-test-loader tags above.
+        <link rel="preconnect" href="https://loader-v2.pretasystems.com" />
         <script src="https://loader-v2.pretasystems.com/config?d=saas-nextjs-flax.vercel.app"></script>
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script
           src="https://loader-v2.pretasystems.com/l/pretaloader.js?d=saas-nextjs-flax.vercel.app"
           data-api="https://app.pretasystems.com/v4/api"
           data-ctx-cookie="preta_ctx"
           data-debug="true"
         ></script>
+        */}
 
         {/* Timezone test loader — restore this if the timezone test needs to run again.
         <link rel="preconnect" href="https://timezone-test-loader.pushkarnagwekar.workers.dev" />
